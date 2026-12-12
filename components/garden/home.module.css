@@ -1,0 +1,295 @@
+.page {
+	--ink:#15361f;
+	--paper:#fbf7ed;
+	--type:'Studio Garamond', Georgia, 'Times New Roman', serif;
+	--accent:#82351e;
+	--inset:3.9%;
+	background:var(--paper);
+	color:var(--ink);
+	font-family:var(--type);
+}
+.sheet, .footer { max-width:1650px; margin:auto }
+.sheet { container-type:inline-size }
+.page h2 { font-size:clamp(37px,3.75vw,62px); font-weight:450; line-height:1.08; letter-spacing:-.035em }
+.hero {
+	position:relative;
+	isolation:isolate;
+	padding:4.8cqw var(--inset) 1.6cqw;
+	min-height:56cqw;
+	overflow:clip;
+}
+.art {
+	position:absolute;
+	z-index:-1;
+	inset:0 0 0 33%;
+	pointer-events:none;
+	mask-image:linear-gradient(90deg,transparent 1%,#0003 8%,#000 16%), linear-gradient(0deg,transparent,#000 13%);
+	mask-composite:intersect;
+}
+.painting {object-fit:cover; object-position:50% 52%}
+.art[data-park="false"] {
+	inset:0 0 0 30%;
+	mask-image:linear-gradient(90deg,transparent 4%,#000 30%),linear-gradient(0deg,transparent 2%,#000 21%),radial-gradient(ellipse 60% 60% at 0% 30%,transparent 20%,#000 80%);
+	mask-composite:intersect;
+}
+.art[data-park="false"] .painting {object-position:50% 50%}
+.swallows {position:absolute; top:12%; width:21%; left:19%; color:#253825}
+.kicker {
+	display:flex;
+	align-items:center;
+	gap:1.15em;
+	font:600 clamp(13px,1.13cqw,19px)/1.38 var(--type);
+	color:var(--ink);
+	text-transform:uppercase;
+	letter-spacing:.2em;
+}
+.kicker::before { content:''; width:2.25em; height:1.5px; background:#a7752e; flex-shrink:0 }
+.title {position:relative; width:56%; z-index:1; pointer-events:none}
+.title h1 {
+	margin-top:1.55cqw;
+	font:450 6.45cqw/1.02 var(--type);
+	letter-spacing:-.048em;
+	color:#12311e;
+	white-space:nowrap;
+}
+.title h1:focus {outline:none}
+.title h1 i {font-weight:430; font-size:1.15em; letter-spacing:-.035em}
+.flourish {--stroke:24.7cqw; display:block; margin:-.88cqw 0 0 10.4cqw; position:relative; width:var(--stroke)}
+.flourish svg {width:100%; overflow:visible}
+.pen {
+	position:absolute;
+	left:99.6%;
+	bottom:41%;
+	width:118%;
+	transform-origin:0 100%;
+	transform:rotate(12deg);
+}
+.pen img {display:block; position:relative; left:-1.35%; top:0; transform:translateY(1.8%); filter:drop-shadow(.24cqw .45cqw .24cqw #2f200e36)}
+.story {width:39%; position:relative; margin-top:1.55cqw}
+.opening {
+	color:#30261b;
+	min-height:4.55em;
+	font:440 clamp(19px,2.08cqw,35px)/1.16 var(--type);
+	letter-spacing:-.014em;
+	text-wrap:pretty;
+}
+.opening::before {content:''; display:block; width:1.8em; height:1.5px; background:#b38440; margin-bottom:.68em}
+.actions {display:flex; align-items:center; flex-wrap:wrap; gap:.9rem 2cqw; margin-top:1.75cqw}
+.action {
+	display:inline-flex;
+	align-items:center;
+	justify-content:center;
+	gap:.52em;
+	padding:.62em 1.06em;
+	min-height:44px;
+	border-radius:.35em;
+	background:#193d26;
+	color:#fffaf1;
+	font:500 clamp(18px,1.62cqw,28px)/1.12 var(--type);
+	letter-spacing:-.01em;
+	box-shadow:0 2px 2px #452f171a;
+}
+.action svg {width:1.13em; flex:none}
+.action:hover {background:#2e5339}
+.another, .textLink {font:500 clamp(17px,1.46cqw,25px)/1.2 var(--type); color:var(--accent); text-decoration:underline; text-underline-offset:.23em; text-decoration-thickness:1px}
+.another {display:flex; align-items:center; gap:.42em; min-height:44px}
+.another svg {width:1.08em}
+.another:hover, .textLink:hover {color:#431c0c; text-decoration-thickness:2px}
+.welcome {display:flex; text-align:left; gap:2cqw; align-items:center; margin-top:1.5cqw}
+.tutor {width:11.6cqw; height:auto; margin-left:-.85cqw; mix-blend-mode:multiply}
+.welcomeLabel {display:flex; align-items:center; gap:.6em; padding:.4em 0 .4em 1em; border-left:1px solid #b48f55; font:500 clamp(19px,1.88cqw,31px)/1.1 var(--type)}
+.welcomeLabel i {display:block; font-size:.78em; font-weight:400; margin-top:.25em; color:#5f5240}
+.welcomeLabel svg {width:1.45em}
+.welcome:hover .welcomeLabel svg {color:var(--accent)}
+.pager {
+	position:absolute;
+	right:var(--inset);
+	bottom:3.9cqw;
+	display:flex;
+	gap:1.08em;
+	align-items:center;
+	font:500 clamp(17px,1.55cqw,26px)/1.15 var(--type);
+	color:#143220;
+}
+.pager::before {position:absolute; content:''; z-index:-1; inset:-1.4em -2.1em; background:radial-gradient(ellipse,#fbf7ed 30%,#fbf7edda 50%,transparent 73%); pointer-events:none}
+.pager button {font-family:Georgia,serif; background:#fffaf0ed; border:1px solid; display:grid; place-items:center; width:2em; height:2em; min-height:44px; min-width:44px; border-radius:50%}
+.pager button:hover {background:#173923; color:white}
+.pager a {display:flex; flex-direction:column; align-items:center; justify-content:center; min-width:5.5em; min-height:44px}
+.pager a:hover i {text-decoration:underline; text-underline-offset:.18em}
+.pager small {font:500 .65em/1.4 Georgia,serif; letter-spacing:.13em; margin-top:.35em; color:#73301b}
+.motion {position:absolute; bottom:.15cqw; right:var(--inset); color:#554d40; font:13px/1.15 Georgia,serif; background:#fbf7edca; padding:.6em .25em; text-decoration:underline; text-underline-offset:3px}
+.introduction {
+	width:min(90vw,610px);
+	max-height:90dvh;
+	margin:auto;
+	background:var(--paper); color:var(--ink);
+	border:1px solid #bd9e69;
+	border-radius:6px;
+	padding:clamp(1rem,4vw,2.25rem);
+	text-align:left;
+	overflow-y:auto;
+	font:400 clamp(19px,2vw,22px)/1.42 var(--type);
+}
+.introduction::backdrop {background:#0c221bb5}
+.close {display:block; margin-left:auto; color:var(--accent); font-size:18px; padding:.45rem .25rem}
+.host {display:flex; align-items:center; gap:5%}
+.host img {width:25%; height:auto; mix-blend-mode:multiply}
+.host h2 {font-size:clamp(28px,4vw,46px);margin-top:.2em}
+.host .kicker {font-size:13px}
+.introduction > p {margin-top:.8em}
+.audio {display:flex; flex-wrap:wrap; align-items:center; gap:1em; margin-top:1.5em}
+.audio .action {font-size:18px}
+.audio span {font:14px/1.5 Arial,sans-serif; color:#54574a}
+.read, .garden, .about {margin-inline:var(--inset)}
+.sprig {display:flex; align-items:center; color:#a47832; gap:1.2rem; margin:0 0 1.7cqw}
+.sprig svg {width:clamp(32px,3cqw,54px)}
+.sprig::before,.sprig::after {content:''; background:#b99c6d; flex:1; height:1px}
+.chapter {display:flex; align-items:center; justify-content:space-between; gap:1rem}
+.chapter a {flex-shrink:0}
+.lessons,.six {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2.55cqw; margin-top:2.4cqw}
+.lessons img,.six img {width:100%; aspect-ratio:2; object-fit:cover; border-radius:2px}
+.lessons .kicker {font-size:clamp(12px,.93cqw,16px); margin-block:1.55em .72em; letter-spacing:.145em}
+.lessons h3,.six b {font:500 clamp(26px,2.32cqw,40px)/1.07 var(--type); letter-spacing:-.025em}
+.lessons a:hover h3,.six button:hover b {text-decoration:underline; text-underline-offset:.18em;text-decoration-thickness:1px}
+.lessons p:last-child,.six button>span,.garden>p:not(.kicker) {display:block; color:#58503e; font-size:clamp(18px,1.46cqw,24px);line-height:1.36; margin-top:.4em}
+.lab {margin-top:3.4cqw; padding:2.2cqw 0; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.75rem; border-block:1px solid #c7af84; font:italic 450 clamp(20px,1.75cqw,30px)/1.2 var(--type)}
+.lab:hover .textLink {text-decoration-thickness:2px}
+.garden {padding-block:clamp(3rem,5.5cqw,6rem)}
+.garden h2, .about h2 {margin-top:.32em}
+.six button {text-align:left; align-self:start}
+.six b {display:block; margin-top:.57em; font-size:clamp(23px,2cqw,34px)}
+.six b span {color:var(--accent); font-size:.65em}
+.about {padding:2cqw 0 5cqw}
+.about>div:last-child {display:grid; grid-template-columns: 1fr 1.6fr; gap:8%; padding-block:2cqw}
+.about>div:last-child p:not(.kicker) {font-size:clamp(20px,1.65cqw,27px); line-height:1.46; color:#352f25; margin-bottom:.8em}
+.footer {display:flex; align-items:center; justify-content:space-between; gap:12px; background:#163722; color:#fff8e9; font-size:clamp(18px,1.45vw,26px); padding:2.2rem var(--inset)}
+.footer span {font-size:1.5em; letter-spacing:-.04em}
+.footer a {text-decoration:underline; text-underline-offset:5px}
+
+@keyframes wash {from{opacity:.12} to{opacity:1}}
+@keyframes draw {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes pen {
+	0%{opacity:0; transform:translate(calc(-.99 * var(--stroke)),calc(.017 * var(--stroke))) rotate(9deg)}
+	9%{opacity:1}
+	25%{transform:translate(calc(-.74 * var(--stroke)),calc(-.041 * var(--stroke))) rotate(10deg)}
+	50%{transform:translate(calc(-.5 * var(--stroke)),calc(-.016 * var(--stroke))) rotate(12deg)}
+	75%{transform:translate(calc(-.25 * var(--stroke)),calc(.025 * var(--stroke))) rotate(11deg)}
+	100%{transform:translate(0,0) rotate(12deg)}
+}
+@keyframes flight {
+	0%,100% {transform:translate(4%,-8%)}
+	40% {transform:translate(-12%,7%) rotate(4deg)}
+	70% {transform:translate(-4%,0) rotate(-6deg)}
+}
+@keyframes wings {0%,100% {transform:scaleY(1)}50% {transform:scaleY(-.46)}}
+@keyframes portrait {from{clip-path:inset(0 0 100% 0)} to{clip-path:inset(0)}}
+@keyframes voice {0%,100%{transform:rotate(-1deg)}50%{transform:rotate(2deg)}}
+@media (prefers-reduced-motion:no-preference) {
+	.hero[data-still="false"] .art {animation:wash 1.45s ease-out both}
+	.hero[data-still="false"] .art[data-park="false"] {animation-duration:.5s}
+	.hero[data-still="false"] .flourish path {stroke-dasharray:1; animation:draw 1.55s linear .12s both}
+	.hero[data-still="false"] .pen {animation:pen 1.55s linear .12s both}
+	.hero[data-still="false"] .swallows {animation:flight 14s ease-in-out infinite}
+	.hero[data-still="false"] .swallows use {animation:wings 2.2s ease-in-out infinite; transform-origin:center; transform-box:fill-box}
+	.hero[data-still="false"] .swallows g:nth-child(2) use {animation-delay:-.8s}
+	.hero[data-still="false"] .swallows g:last-child use {animation-delay:-1.3s}
+	.hero[data-still="false"] .tutor {animation:portrait .76s ease-in-out 1.48s both}
+	.hero[data-still="false"] .host[data-speaking="true"] img {animation:voice 2.7s ease-in-out infinite;transform-origin:bottom}
+}
+@media (prefers-reduced-motion:reduce) { .motion {display:none} }
+@media (max-width:1060px) {
+	.hero {padding-top:5cqw; padding-bottom:3cqw}
+	.story {width:44%}
+	.actions {column-gap:1.4cqw; row-gap:.55rem}
+	.action {padding-inline:.82em}
+	.art {left:36%}
+	.art[data-park="false"] {left:35%}
+	.pager {bottom:5cqw}
+	.motion {bottom:.6cqw}
+	.welcome {margin-top:2.2cqw}
+	.opening {min-height:4.45em}
+	.lessons h3 {font-size:25px}
+	.lab {padding-block:1.5rem}
+	.lab span:nth-child(2) {order:3; width:100%}
+}
+@media (max-width:900px) {
+	.story {width:47%}
+	.hero {padding-top:5cqw}
+	.art {left:39%; mask-image:linear-gradient(90deg,transparent,#0002 12%,#000 21%),linear-gradient(0deg,transparent,#000 13%)}
+	.art[data-park="false"] {left:37%}
+	.kicker {font-size:12px}
+	.story .action {font-size:17px}
+	.another {font-size:16px}
+	.swallows {top:18%}
+	.pager {gap:.6em}
+	.tutor {width:13cqw}
+	.about>div:last-child {grid-template-columns:1fr 1.5fr;gap:5%}
+	.six {row-gap:1.6rem}
+}
+@media (max-width:740px) {
+	.page {--inset:5%}
+	.hero {
+		padding-top:6cqw; padding-bottom:2rem;
+		display:grid;
+		grid-template-areas:"title" "image" "story" "welcome";
+		grid-template-rows:auto 56cqw auto auto;
+		grid-template-columns:100%;
+	}
+	.title {grid-area:title; width:100%}
+	.title h1 {font-size:10.55cqw; margin-top:3cqw}
+	.flourish {--stroke:41cqw; margin:-1cqw 0 0 16cqw}
+	.pen {width:76%; transform:rotate(12deg); bottom:42%}
+	.art, .art[data-park="false"] {
+		position:relative;
+		inset:auto;
+		grid-area:image;
+		margin:-4cqw -5.56% 0;
+		mask-image:linear-gradient(to bottom,transparent 0%,#000 18%,#000 87%,transparent);
+	}
+	.painting {object-position:50% 70%}
+	.swallows {left:2%;top:12%;width:24%}
+	.pager {grid-area:image; bottom:2cqw; right:0; gap:.7rem; font-size:16px}
+	.pager::before {inset:-1rem -1.35rem; background:radial-gradient(ellipse,#fbf7ed 30%,#fbf7edef 52%,transparent 75%)}
+	.pager a {min-width:4.5em}
+	.pager small {font-size:12px; margin-top:.1em}
+	.pager button {font-size:19px}
+	.story {grid-area:story; width:100%; margin-top:3.4cqw}
+	.opening {font-size:clamp(21px,5.75cqw,29px); min-height:0; line-height:1.18}
+	.opening::before {display:none}
+	.story .action {font-size:clamp(16px,4.5cqw,21px); padding:.7em .83em}
+	.actions {margin-top:4.3cqw; justify-content:flex-start; gap:.4rem 4cqw}
+	.another {font-size:clamp(16px,4.15cqw,20px)}
+	.welcome {grid-area:welcome; justify-self:start; gap:4cqw; margin-top:4cqw}
+	.welcomeLabel {font-size:clamp(19px,4.7cqw,25px)}
+	.tutor {width:clamp(74px,20cqw,110px)}
+	.motion {bottom:.18rem; font-size:12px}
+	.chapter {gap:12px}
+	.chapter h2 {font-size:clamp(27px,6.7cqw,39px)}
+	.chapter .textLink {font-size:16px}
+	.sprig {margin-bottom:1.45rem}
+	.lessons {grid-template-columns:1fr; gap:2.2rem; margin-top:1.5rem}
+	.lessons h3 {font-size:30px}
+	.lessons .kicker {margin-block:1.25em .65em}
+	.lab {margin-top:2rem}
+	.six {grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.65rem 4cqw; margin-top:1.5rem}
+	.six b {font-size:clamp(21px,5.5cqw,25px)}
+	.six img {aspect-ratio:1.48}
+	.about>div:last-child {display:block}
+	.about h2 {margin-bottom:1.2rem}
+	.about {padding-bottom:3rem}
+	.footer {padding-block:1.5rem}
+	.footer>i {display:none}
+}
+@media (max-width:395px) {
+	.actions {column-gap:3cqw}
+	.story .action {padding-inline:.62em}
+	.actions svg {width:1em}
+}
+@media (max-width:360px) {
+	.another svg {display:none}
+	.another {font-size:15px}
+	.story .action {font-size:15.5px}
+	.kicker {letter-spacing:.13em}
+	.chapter h2 {font-size:25px}
+	.chapter .textLink {font-size:15px}
+}

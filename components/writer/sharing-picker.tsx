@@ -1,30 +1,37 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import React, { useState } from 'react'
 
 type Reader = { id: string; displayName: string; selected: boolean }
 
-export function SharingPicker({
-	title,
-	groupTitle,
-	readers,
-	selectedRecipientIds,
-	saveAction,
-	stopAction,
-}: {
+type SharingProps = {
 	title: string
 	groupTitle: string
 	readers: Reader[]
 	selectedRecipientIds: string[]
 	saveAction: (formData: FormData) => void
 	stopAction: (formData: FormData) => void
-}) {
-	const selectedSet = useMemo(() => new Set(selectedRecipientIds), [selectedRecipientIds])
-	const [selected, setSelected] = useState<string[]>(
-		selectedRecipientIds.length
-			? readers.filter((reader) => selectedSet.has(reader.id)).map((reader) => reader.id)
-			: readers.map((reader) => reader.id),
-	)
+}
+
+export function SharingPicker(props: SharingProps) {
+	// A server action can return to this same screen, including after Stop sharing.
+	// Reset the form if its saved grants or the set of eligible readers changes.
+	const key = JSON.stringify([props.selectedRecipientIds, props.readers.map(({ id }) => id)])
+	return <SharingForm key={key} {...props} />
+}
+
+function SharingForm({
+	title,
+	groupTitle,
+	readers,
+	selectedRecipientIds,
+	saveAction,
+	stopAction,
+}: SharingProps) {
+	const [selected, setSelected] = useState(() => {
+		const saved = new Set(selectedRecipientIds)
+		return readers.filter(({ id }) => saved.has(id)).map(({ id }) => id)
+	})
 	const alreadyShared = selectedRecipientIds.length > 0
 	const writerWord = selected.length === 1 ? 'writer' : 'writers'
 
@@ -42,15 +49,14 @@ export function SharingPicker({
 				<p className="studio-eyebrow">Share with your writing group</p>
 				<h2 className="literary-title mt-3 text-3xl text-studio-ink">{title}</h2>
 				<p className="mt-3 max-w-2xl text-sm leading-6 text-studio-muted">
-					Choose who in {groupTitle} may read this version. Everyone currently in the
-					group is selected the first time you share; you can remove anyone you wish.
-					Future group members are not added automatically.
+					Choose who in {groupTitle} may read this version. Your editor’s comments stay
+					private. New group members will only see the piece if you add them.
 				</p>
 			</div>
 
 			<form action={saveAction} className="space-y-5">
 				<div className="flex flex-wrap items-center justify-between gap-3">
-					<p className="text-sm text-studio-muted">
+					<p role="status" className="text-sm text-studio-muted">
 						{selected.length} of {readers.length} writers selected
 					</p>
 					<div className="flex gap-4 text-xs">
@@ -84,9 +90,10 @@ export function SharingPicker({
 				</div>
 
 				{selected.length === 0 ? (
-					<p className="text-sm text-amber-800">
-						Choose at least one writer to share with. To make the piece private, use
-						Stop sharing instead.
+					<p className="text-sm text-studio-muted">
+						{alreadyShared
+							? 'Choose at least one writer or use Stop sharing to remove access for everyone.'
+							: 'Other writers can read this version only after you select them and confirm.'}
 					</p>
 				) : null}
 
@@ -94,7 +101,7 @@ export function SharingPicker({
 					type="submit"
 					disabled={selected.length === 0}
 					className="studio-primary disabled:opacity-50">
-					{alreadyShared
+					{selected.length === 0 ? 'Share this version' : alreadyShared
 						? 'Update sharing with ' + selected.length + ' ' + writerWord
 						: 'Share with ' + selected.length + ' ' + writerWord}
 				</button>

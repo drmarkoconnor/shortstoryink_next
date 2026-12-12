@@ -6,6 +6,7 @@ uses Netlify Database and Netlify Identity.
 
 ## Read before changing the application
 
+- [Living studio release and development plan](docs/v1.5-living-studio.md) covers the public exercises, teacher planner and proposed data safeguards.
 - [Active migration and release handoff](docs/handoff-netlify-migration-2026-09-09.md): live status, verification, private backups and rollback.
 - [Workshop stabilisation](docs/handoff-workshop-stabilisation-2026-09-08.md): privacy, draft recovery and concurrent-write requirements.
 - [Product brief](docs/product-brief.md), [teacher roadmap](docs/teacher-area-roadmap.md) and [feedback export roadmap](docs/export-feedback-packet-roadmap.md).

@@ -16,12 +16,18 @@ export const guideNav = [
 export function GuideShell({ activeHref, children }: { activeHref: string; children: ReactNode }) {
  return <div className="min-h-screen bg-studio-canvas text-studio-ink">
   <a href="#guide-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 studio-primary">Skip to guide</a>
-  <header className="studio-header"><BrandWordmark href="/app" /><Link href="/app" className="studio-secondary">Back to the studio</Link></header>
+  <header className="studio-header">
+   <BrandWordmark href="/app" />
+   <div className="flex flex-wrap items-center gap-4">
+    <Link href="/" className="studio-link">Home</Link>
+    <Link href="/app" className="studio-secondary">Enter the studio</Link>
+   </div>
+  </header>
   <nav aria-label="How to use this site" className="guide-chapters">
    {guideNav.map(item => <Link key={item.href} href={item.href} aria-current={activeHref === item.href ? 'page' : undefined}>{item.label}</Link>)}
   </nav>
   <main id="guide-content" className="guide-content">{children}</main>
-  <footer className="guide-footer"><p>Screenshots show the current interface with fictional example writing.</p><Link href="/guide/new-writers" className="studio-link">Guide overview</Link></footer>
+  <footer className="guide-footer"><p>These examples use fictional writing. Some screenshots show earlier button names.</p><Link href="/guide/new-writers" className="studio-link">Guide overview</Link></footer>
  </div>
 }
 

@@ -1,0 +1,95 @@
+.designer {
+	display: grid;
+	grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+	gap: clamp(1.5rem, 4vw, 4rem);
+}
+.controls, .page { min-width: 0; }
+.controls textarea { resize: vertical; line-height: 1.6; }
+.fold { border-top: 1px solid #b9bcac; padding: .9rem 0; line-height: 1.7; }
+.fold summary { cursor: pointer; color: #284c40; font-family: Georgia, serif; font-size: 1.15rem; }
+.fold p { margin-top: .8rem; font-size: .95rem; }
+.actions, .slides header, .slides footer {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: .75rem;
+}
+.actions { margin-bottom: 1.25rem; }
+.paper {
+	padding: clamp(1.3rem, 3vw, 2.6rem);
+	background: #fffdf6;
+	border: 1px solid #d2c7ae;
+	border-top: 3px solid #a1834a;
+	line-height: 1.65;
+}
+.paper section { padding-block: 1rem; border-top: 1px solid #d9d7c7; }
+.paper h3 {
+	display: flex;
+	gap: 1rem;
+	justify-content: space-between;
+	align-items: baseline;
+	font-size: 1.35rem;
+	margin-bottom: .5rem;
+}
+.paper h3 span {
+	flex-shrink: 0;
+	font: .82rem Arial, sans-serif;
+	letter-spacing: .02em;
+	color: #765826;
+}
+.prompt { white-space: pre-line; overflow-wrap: anywhere; }
+.lines {
+	border-left: 2px solid #b59051;
+	padding-left: 1rem;
+	margin: .6em 0;
+	font-family: Georgia, serif;
+	font-size: 1.1em;
+}
+.lines blockquote + blockquote { margin-top: .5em; }
+.lines cite { display: block; color: #58685f; font-size: .85em; }
+.sources { margin-top: .6em; color: #254d40; }
+.sources a { display: inline-block; padding-block: .3em; text-decoration: underline; text-underline-offset: 3px; }
+.sources span { display: none; }
+.reflection { margin-top: .75em; font: italic 1.2em/1.5 Georgia, serif; color: #3b5646; }
+
+.slides {
+	position: fixed;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	max-height: none;
+	background: #fcf8ed;
+	color: #1c382f;
+	padding: 3vh 5vw;
+	overscroll-behavior: contain;
+}
+.slides::backdrop { background: #fcf8ed; }
+.slides[open] { display: flex; flex-direction: column; }
+.slides header, .slides footer { justify-content: space-between; gap: .75rem; }
+.slides header { border-bottom: 1px solid #b59051; padding-bottom: .7rem; }
+.slides section { width: min(100%, 56ch); margin: auto; padding: 1em 0; font: clamp(1.25rem, 2.3vw, 2.5rem)/1.45 Georgia, serif; }
+.slides h2 { font-size: 1.65em; line-height: 1.1; margin: .35em 0 .5em; }
+.slides p:first-child, .slides .sources { font-family: Arial, sans-serif; }
+.slides .sources { font-size: .8em; }
+.slides footer { padding: .7rem 0; }
+@media (max-width: 940px) {
+	.designer { grid-template-columns: minmax(0, 1fr); }
+	.actions { padding-top: .75rem; border-top: 1px solid #b9bcac; }
+}
+
+@media print {
+	:global(.studio-shell):has(.designer), :global(.studio-main):has(.designer) {
+		background: white !important;
+		box-shadow: none !important;
+		min-height: 0 !important;
+	}
+	.controls, .actions, .slides, .slides[open] { display: none !important; }
+	.designer { display: block; }
+	.paper { padding: 0; border: none; background: white; color: #111; font-size: 11pt; line-height: 1.3; }
+	.paper h2 { font-size: 20pt; margin: 5pt 0 10pt; }
+	.paper section { padding-block: 7pt; break-inside: avoid; }
+	.paper h3 { font-size: 14pt; margin-bottom: 3pt; }
+	.paper .sources a { text-decoration: none; padding-block: 1pt; }
+	.sources span { display: block; overflow-wrap: anywhere; font-size: 9pt; }
+}
