@@ -1,0 +1,59 @@
+@font-face {
+	font-family: 'Studio Garamond';
+	font-display: swap;
+	src: url('/garden/normal.woff2') format('woff2');
+	font-style: normal;
+	font-weight: 400 800;
+}
+@font-face {
+	font-family: 'Studio Garamond';
+	font-display: swap;
+	src: url('/garden/italic.woff2') format('woff2');
+	font-style: italic;
+	font-weight: 400 800;
+}
+.header {
+	color: #15361f;
+	font: 500 clamp(18px, 1.48vw, 24px)/1.25 'Studio Garamond', Georgia, serif;
+	background: #fbf7ed;
+}
+.masthead {
+	display: flex;
+	align-items: center;
+	max-width: 1650px;
+	margin: 0 auto;
+	gap: clamp(24px,3.1vw,52px);
+	padding: clamp(.8rem,1.18vw,1.4rem) 3.9%;
+	position: relative;
+}
+.masthead::after {
+	content: '';
+	position: absolute;
+	inset: auto 2.2% 0;
+	height: 1px;
+	background: #b49561;
+}
+.logo, .masthead nav, .signIn { display:flex; align-items:center }
+.logo {
+	font-size: clamp(34px, 3.44vw, 56px);
+	line-height: 1;
+	letter-spacing: -.045em;
+	margin-right: auto;
+}
+.logo svg {height:1.12em; width:.85em; margin-right:.28em}
+.masthead nav {gap:clamp(21px,3vw,54px)}
+.masthead nav a {padding:.6rem 0}
+.masthead nav a:hover {text-decoration:underline; text-underline-offset:5px}
+.signIn {gap:8px; padding:.52em 1.04em; border-radius:5px; background:#193d26; color:#fffaf1; min-height:44px}
+.signIn span {font: .9em Georgia,serif; color:#f3dbab}
+.signIn:hover {background:#2e5339}
+@media (max-width: 850px) {
+	.masthead { flex-wrap:wrap; row-gap:5px; padding:12px 5% 3px }
+	.masthead nav {order:3; width:100%; justify-content:space-between; gap:8px; font-size:clamp(15px, 4vw, 19px)}
+	.masthead nav a {min-height:44px; display:inline-flex; align-items:center; white-space:pre}
+	.signIn {font-size:17px; padding:6px 14px}
+	.logo {font-size:clamp(27px,7.8vw,37px)}
+}
+@media(max-width:490px) { .masthead nav a span {display:none} }
+@media(max-width:370px) { .masthead {column-gap:8px} .masthead nav {font-size:14px} .signIn {padding-inline:9px} }
+@media print { .header {display:none} }

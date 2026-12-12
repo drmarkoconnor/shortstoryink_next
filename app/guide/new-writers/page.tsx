@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Figure, GuideHero, GuideShell } from './guide-content'
+import { GuideHero, GuideShell } from './guide-content'
 
 export const metadata: Metadata = { title: 'How to use this site | shortstory.ink', description: 'A spacious walkthrough of writing, feedback and revision in shortstory.ink.' }
 const chapters = [
@@ -11,11 +11,22 @@ const chapters = [
 ]
 export default function Page() {
  return <GuideShell activeHref="/guide/new-writers">
-  <GuideHero kicker="How to use this site" title="One draft. A close reading. A new beginning." body="You do not need to learn everything at once. Follow the four chapters in order, or return to the part you need. Each step has a current screenshot you can open at full size." />
+  <GuideHero kicker="How to use this site" title="One draft. A close reading. A new beginning." body="Try a sentence on the home page, or bring a piece you’ve already begun. If you’ve been invited into the studio, these four chapters will take you from your first draft to your next." />
+  <section className="mb-12 border-l-2 border-studio-line pl-5">
+   <h2 className="literary-title text-2xl">Just visiting?</h2>
+   <p className="mt-3 max-w-[65ch] leading-7 text-studio-muted">
+    You can write in the <Link href="/#garden" className="studio-link">Story Garden</Link> or
+    explore <Link href="/conversations" className="studio-link">Literary conversations</Link> without an account.
+    Try a second version and compare what changed.
+   </p>
+   <p className="mt-3 max-w-[65ch] leading-7 text-studio-muted">
+    These exercises keep your words only in this page’s memory. <strong>Copy or download your writing
+    before you leave, reload or sign in.</strong> The studio won’t save it to your account or send it to an editor.
+   </p>
+  </section>
   <section aria-label="The four guide chapters" className="pb-14">{chapters.map(chapter => <article key={chapter.number} className="guide-chapter-row">
    <p className="studio-eyebrow pt-2">{chapter.number}</p><div><h2 className="literary-title text-3xl">{chapter.title}</h2><p className="mt-4 max-w-[55ch] text-base leading-8 text-studio-muted">{chapter.body}</p></div><Link className="studio-secondary" href={`/guide/new-writers/${chapter.href}`}>{chapter.link} →</Link>
   </article>)}</section>
-  <section className="border-t border-studio-line py-14"><div className="mb-8 max-w-[65ch]"><p className="studio-eyebrow">A place for the writing life</p><h2 className="literary-title mt-4 text-3xl">There is room to take your time.</h2><p className="mt-5 text-base leading-8 text-studio-muted">The studio brings writing, close reading and revision together. This guide stays available whenever you need a reminder.</p></div><Figure image="home" caption="The entrance to shortstory.ink: a quiet invitation to begin." /></section>
-  <aside className="guide-next"><p className="studio-eyebrow">A little more context</p><h2 className="literary-title mt-4 text-3xl">What happens on your editor’s desk?</h2><p className="mt-5 max-w-[60ch] text-base leading-8 text-studio-muted">See how private reading becomes published feedback, and how supporting notes are prepared.</p><Link href="/guide/new-writers/how-feedback-works" className="studio-secondary mt-6">See how feedback works →</Link></aside>
+  <aside className="guide-next"><p className="studio-eyebrow">A little more context</p><h2 className="literary-title mt-4 text-3xl">What happens on your editor’s desk?</h2><p className="mt-5 max-w-[60ch] text-base leading-8 text-studio-muted">See how an editor reads your manuscript, adds notes to individual passages and returns the work to you privately.</p><Link href="/guide/new-writers/how-feedback-works" className="studio-secondary mt-6">See how feedback works →</Link></aside>
  </GuideShell>
 }

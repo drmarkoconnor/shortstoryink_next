@@ -1,19 +1,20 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { GuideShell, GuideHero, GuideStep, NextGuideLink } from '../guide-content'
 export const metadata: Metadata = { title: "Getting started | How to use this site", description: "Create your account, confirm your email, and return whenever you are ready to write." }
 export default function Page() { return <GuideShell activeHref="/guide/new-writers/getting-started">
-<GuideHero kicker="Getting started" title="A doorway to your writing desk." body="Create your account, confirm your email, and return whenever you are ready to write." />
-<GuideStep number="01" title="Create your account." image="sign-up" caption="The sign-up form asks for your email and a confirmed password.">
-<p>{"Enter your email and choose a password. Type it again in the confirmation field, then choose Sign up."}</p>
-<p>{"If you are joining a group, use the email address your editor is expecting."}</p>
+<GuideHero kicker="Getting started" title="A doorway to your writing desk." body="The studio is open by invitation. If you’ve written here before, you can go straight to sign-in." />
+<GuideStep number="01" title="Accept your invitation." image="sign-up" caption="Use the email address your editor invited.">
+<p>Already have an account? <Link href="/auth/sign-in" className="studio-link">Sign in to the studio</Link>.</p>
+<p>If you’re new, follow the instructions in your invitation. On the account form, enter your email and choose a password. Type it again to confirm, then choose <strong>Set up account</strong>.</p>
 </GuideStep>
 <GuideStep number="02" title="Confirm your email." image="confirm-email" caption="The confirmation screen explains what to do next.">
 <p>{"Open the confirmation email and follow its link. Check your spam folder if it does not arrive."}</p>
-<p>{"Confirmation activates your account; it does not submit any writing."}</p>
+<p>Confirming your address activates your account. You decide when to send a piece for a close read.</p>
 </GuideStep>
 <GuideStep number="03" title="Come back to your studio." image="sign-in" caption="Sign in, or request a password reset from the same screen.">
-<p>{"Sign in with the same email and password. If you forget your password, choose Forgot password? and follow the reset email."}</p>
-<p>{"Returning after the September update? Use Forgot password? once to set your new password. Your existing writing and feedback remain attached to your account."}</p>
+<p><Link href="/auth/sign-in" className="studio-link">Sign in</Link> with the same email and password. If you’ve forgotten your password, enter your email, choose <strong>Forgot password?</strong> and select <strong>Send password reset email</strong>. Follow the link in your inbox.</p>
+<p>Returning after a break? Open the help on the sign-in page if your old password no longer works.</p>
 </GuideStep>
-<NextGuideLink href="/guide/new-writers/submitting" label="Next: submit a draft" />
+<NextGuideLink href="/guide/new-writers/submitting" label="Submit a draft" />
 </GuideShell> }

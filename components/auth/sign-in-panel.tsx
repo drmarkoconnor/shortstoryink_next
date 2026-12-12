@@ -50,7 +50,14 @@ export function SignInPanel({ configError = false, callbackError = false, postSi
 			<p className="muted mt-3 text-sm">
 				Sign in with your email and password.
 			</p>
-			<p className="muted mt-3 text-sm">Returning after our September update? Choose “Forgot password?” once to set a new password. Your writing and feedback are still here.</p>
+			<details className="muted mt-3 text-sm">
+				<summary className="cursor-pointer text-studio-accent">Returning after a break?</summary>
+				<p className="mt-2 leading-6">
+					If you last signed in before the September 2026 update, use your original email
+					address and choose “Forgot password?” once. Follow the email link to set a new
+					password. Your existing writing and feedback stay with your account.
+				</p>
+			</details>
 			{configError && (
 				<p className="mt-3 rounded-lg border border-amber-300/30 bg-amber-300/10 px-3 py-2 text-sm text-amber-800">
 					Sign-in is temporarily unavailable. Please try again later.
