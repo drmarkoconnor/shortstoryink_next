@@ -1,6 +1,7 @@
 'use server'
 
 import { requireTeacher } from '@/lib/auth/get-current-profile'
+import { requestTeacherResponse } from '@/lib/ai/teacher-response'
 import { publicWorkshopInput, readVariation } from '@/lib/planner/variation'
 import type { Prompts } from '@/lib/planner/workshop'
 
@@ -23,36 +24,29 @@ export async function suggestVariation(slug: string, duration: number): Promise<
 
 	const unavailable = { error: 'No suggestion came through. Your plan is unchanged and ready to edit.' }
 	try {
-		const response = await fetch('https://api.openai.com/v1/responses', {
-			method: 'POST',
-			signal: AbortSignal.timeout(15_000),
-			cache: 'no-store',
-			headers: { Authorization: 'Bearer ' + apiKey, 'Content-Type': 'application/json' },
-			body: JSON.stringify({
-				model: process.env.OPENAI_SNIPPET_TRIAGE_MODEL || 'gpt-5.4-mini',
-				store: false,
-				max_output_tokens: 750,
-				instructions: [
-					'Plan a fresh variation on the given adult creative writing workshop in plain British English.',
-					'Offer one brief, open-ended question about the craft of the reading and one concrete fiction exercise.',
-					'Keep both grounded in the supplied material, achievable within the specified minutes and suited to the existing revision.',
-					'Avoid invented quotations, links, personal disclosures, sample answers, scores and markdown.',
-					'Limit the question to 35 words and the exercise to 70 words.',
-				].join(' '),
-				input: JSON.stringify(input),
-				text: {
-					format: {
-						type: 'json_schema', name: 'workshop_variation', strict: true,
-						schema: {
-							type: 'object', additionalProperties: false, required: ['question', 'exercise'],
-							properties: { question: { type: 'string' }, exercise: { type: 'string' } },
-						},
+		const response = await requestTeacherResponse(apiKey, {
+			// This includes reasoning tokens as well as the short final answer.
+			max_output_tokens: 8_000,
+			instructions: [
+				'Plan a fresh variation on the given adult creative writing workshop in plain British English.',
+				'Offer one brief, open-ended question about the craft of the reading and one concrete fiction exercise.',
+				'Keep both grounded in the supplied material, achievable within the specified minutes and suited to the existing revision.',
+				'Avoid invented quotations, links, personal disclosures, sample answers, scores and markdown.',
+				'Limit the question to 35 words and the exercise to 70 words.',
+			].join(' '),
+			input: JSON.stringify(input),
+			text: {
+				format: {
+					type: 'json_schema', name: 'workshop_variation', strict: true,
+					schema: {
+						type: 'object', additionalProperties: false, required: ['question', 'exercise'],
+						properties: { question: { type: 'string' }, exercise: { type: 'string' } },
 					},
 				},
-			}),
+			},
 		})
 		if (!response.ok) return unavailable
-		return readVariation(await response.json()) ?? unavailable
+		return readVariation(response.payload) ?? unavailable
 	} catch {
 		return unavailable
 	}
