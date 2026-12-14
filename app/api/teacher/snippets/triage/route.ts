@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { requireTeacher } from '@/lib/auth/get-current-profile'
+import { completedResponseText, requestTeacherResponse } from '@/lib/ai/teacher-response'
 import { fixedSnippetCategories, normalizeSnippetLabel } from '@/lib/feedback/categories'
 import {
 	normalizeSnippetStatus,
@@ -11,7 +12,6 @@ import {
 } from '@/lib/snippets/workbench'
 import { createServerDataClient } from '@/lib/data/client'
 
-const defaultTriageModel = 'gpt-5.4-mini'
 const maxTriageSnippets = 30
 const maxSnippetCharacters = 900
 
@@ -197,26 +197,6 @@ function triageSchema() {
 	}
 }
 
-function extractResponseText(payload: unknown) {
-	if (!payload || typeof payload !== 'object') {
-		return ''
-	}
-
-	const response = payload as {
-		output_text?: unknown
-		output?: Array<{ content?: Array<{ type?: string; text?: unknown }> }>
-	}
-	if (typeof response.output_text === 'string') {
-		return response.output_text
-	}
-
-	return (response.output ?? [])
-		.flatMap((item) => item.content ?? [])
-		.filter((content) => content.type === 'output_text')
-		.map((content) => (typeof content.text === 'string' ? content.text : ''))
-		.join('')
-}
-
 function normalizeSuggestion(
 	value: RawTriageSuggestion,
 	validIds: Set<string>,
@@ -293,17 +273,13 @@ export async function POST(request: Request) {
 		)
 	}
 
-	const model = process.env.OPENAI_SNIPPET_TRIAGE_MODEL ?? defaultTriageModel
 	const promptInput = buildPromptInput(rows)
 
-	const response = await fetch('https://api.openai.com/v1/responses', {
-		method: 'POST',
-		headers: {
-			Authorization: `Bearer ${apiKey}`,
-			'Content-Type': 'application/json',
-		},
-		body: JSON.stringify({
-			model,
+	let response: Awaited<ReturnType<typeof requestTeacherResponse>>
+	try {
+		response = await requestTeacherResponse(apiKey, {
+			// Allow the maximum 30 suggestions plus reasoning, with a bounded cost.
+			max_output_tokens: 16_000,
 			input: [
 				{
 					role: 'system',
@@ -340,10 +316,15 @@ export async function POST(request: Request) {
 					schema: triageSchema(),
 				},
 			},
-		}),
-	})
+		})
+	} catch {
+		return NextResponse.json(
+			{ error: 'AI triage is unavailable. Your snippets are unchanged; please try again.' },
+			{ status: 502 },
+		)
+	}
 
-	const openAiPayload = (await response.json().catch(() => null)) as unknown
+	const { model, payload: openAiPayload } = response
 
 	if (!response.ok) {
 		const message =
@@ -358,10 +339,10 @@ export async function POST(request: Request) {
 		return NextResponse.json({ error: message }, { status: 502 })
 	}
 
-	const outputText = extractResponseText(openAiPayload)
+	const outputText = completedResponseText(openAiPayload)
 	if (!outputText) {
 		return NextResponse.json(
-			{ error: 'OpenAI returned no triage suggestions.' },
+			{ error: 'OpenAI did not complete the triage suggestions. Your snippets are unchanged.' },
 			{ status: 502 },
 		)
 	}

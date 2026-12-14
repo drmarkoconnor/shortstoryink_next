@@ -34,6 +34,32 @@ Use Node 22.12 or later and install dependencies with `npm ci`. Optional setting
 are documented in `.env.example`; keep credentials in ignored local environment
 files or Netlify configuration. Never expose database credentials to the browser.
 
+### Teacher AI tools
+
+Workshop variations and snippet triage use the OpenAI Responses API with
+`gpt-6.3-astra` by default. Keep `OPENAI_API_KEY` server-side. `OPENAI_MODEL` is an
+optional override for both tools; the former `OPENAI_SNIPPET_TRIAGE_MODEL` is no
+longer read, so a stale deployment setting cannot select the old model. Set
+`OPENAI_MODEL=gpt-6.3-astra` in Netlify if an explicit deployment setting is wanted.
+Changing an environment setting requires a fresh deploy.
+
+Both requests use low reasoning effort, disable response storage and time out
+after 40 seconds. Their output budgets include reasoning: 8,000 tokens for a
+workshop variation and 16,000 for a batch of up to 30 snippets. Existing prompts
+and strict JSON schemas are preserved. An incomplete response, refusal or
+network failure offers no partial result and never triggers an automatic retry
+or a fallback to another model. The teacher still reviews suggestions before
+applying them; no extra manuscript or student information is sent.
+
+These limits are starting bounds, not measured latency or usage guarantees.
+Before release, run the checks below and, where the deployment has model access,
+try a public workshop variation and synthetic snippet batch. Check completion,
+schema validity, latency and token usage without sending real student writing.
+See the [official migration guide](https://developers.openai.com/api/docs/guides/latest-model)
+and [reasoning token guidance](https://developers.openai.com/api/docs/guides/reasoning).
+
+### Release checks
+
 Use `netlify dev` for local database development. Identity must be tested on a
 deployed preview because its SDK does not currently support local Identity.
 Preview deployments suppress workshop notification emails.
