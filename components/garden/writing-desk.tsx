@@ -1,7 +1,8 @@
 'use client'
 
-import { useEffect, useId, useReducer, useRef, useState, type ReactNode } from 'react'
-import { exerciseText, needsCopy, updateExercises } from '@/lib/garden-writing'
+import { useEffect, useId, useLayoutEffect, useReducer, useRef, useState, type ReactNode } from 'react'
+import { usePathname } from 'next/navigation'
+import { exerciseText, needsCopy, updateExercises, type Exercises } from '@/lib/garden-writing'
 import { countWords } from '@/lib/projects/model'
 import styles from './writing-desk.module.css'
 
@@ -32,20 +33,33 @@ function WritingTimer() {
 	)
 }
 
-function useLeaveWarning(unsaved: boolean) {
-	useEffect(() => {
+// Client-only recovery for an unconfirmed route change. Never written to history or storage.
+const interrupted = new Map<string, Exercises>()
+
+function beforeUnload(event: BeforeUnloadEvent) {
+	event.preventDefault()
+	event.returnValue = true
+}
+
+function useLeaveWarning(path: string, exercises: Exercises) {
+	const unsaved = Array.from(exercises.values()).some(needsCopy)
+	const latest = useRef(exercises)
+	useLayoutEffect(() => { latest.current = exercises }, [exercises])
+
+	useLayoutEffect(() => {
+		interrupted.delete(path)
 		if (!unsaved) return
-		function beforeUnload(event: BeforeUnloadEvent) {
-			event.preventDefault()
-			event.returnValue = true
-		}
+
+		let approved: { path: string; exercises: Exercises } | undefined
 		// Internal Next links can leave the page without a native unload event.
 		function followLink(event: MouseEvent) {
 			if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
 			const link = event.target instanceof Element ? event.target.closest('a[href]') : null
 			if (!(link instanceof HTMLAnchorElement) || link.hasAttribute('download') || (link.target && link.target !== '_self')) return
 			if (link.origin !== location.origin || link.pathname === location.pathname) return
-			if (!window.confirm('Leave without keeping your writing? Copy or download your work first if you want to keep it.')) {
+			if (window.confirm('Leave without keeping your writing? Copy or download your work first if you want to keep it.')) {
+				approved = { path: link.pathname, exercises: latest.current }
+			} else {
 				event.preventDefault()
 				event.stopPropagation()
 			}
@@ -53,10 +67,17 @@ function useLeaveWarning(unsaved: boolean) {
 		window.addEventListener('beforeunload', beforeUnload)
 		document.addEventListener('click', followLink, true)
 		return () => {
-			window.removeEventListener('beforeunload', beforeUnload)
+			// Next can unmount the desk before a popstate listener runs. At cleanup
+			// the URL has moved, but path still identifies the exercise we left.
+			const discarded = approved?.path === location.pathname && approved.exercises === latest.current
+			if (location.pathname !== path && !discarded) {
+				interrupted.set(path, new Map([...latest.current].filter(([, exercise]) => needsCopy(exercise))))
+			}
+			// Keep the unload warning on the index while an exercise awaits return.
+			if (!interrupted.size) window.removeEventListener('beforeunload', beforeUnload)
 			document.removeEventListener('click', followLink, true)
 		}
-	}, [unsaved])
+	}, [path, unsaved])
 }
 
 export function WritingDesk({ prompt, revision, label = 'Write the next sentence', className, children }: {
@@ -70,12 +91,13 @@ export function WritingDesk({ prompt, revision, label = 'Write the next sentence
 	const dialog = useRef<HTMLDialogElement>(null)
 	const writing = useRef<HTMLTextAreaElement>(null)
 	const [open, setOpen] = useState(false)
-	const [exercises, dispatch] = useReducer(updateExercises, new Map())
+	const path = usePathname()
+	const [exercises, dispatch] = useReducer(updateExercises, path, key => interrupted.get(key) ?? new Map())
 	const exercise = exercises.get(prompt) ?? { text: '' }
 	const text = exerciseText(exercise)
 	const words = countWords(exercise.text)
 	const both = exercise.first !== undefined && Boolean(words) && exercise.first !== exercise.text
-	useLeaveWarning(Array.from(exercises.values()).some(needsCopy))
+	useLeaveWarning(path, exercises)
 
 	async function keep(method: 'copy' | 'download') {
 		try {
@@ -112,7 +134,7 @@ export function WritingDesk({ prompt, revision, label = 'Write the next sentence
 					<h2 id={id + '-title'}>A page of your own</h2>
 					<button type="button" className={styles.close} onClick={() => dialog.current?.close()}>Close <span aria-hidden="true">×</span></button>
 				</div>
-				<p id={id + '-privacy'} className={styles.privacy}>Private to this page. Copy or download before you leave or reload.</p>
+				<p id={id + '-privacy'} className={styles.privacy}>Private to this tab. After Back or Forward within the studio, reopen this exercise to continue. Copy or download before leaving or reloading.</p>
 				<p id={id + '-prompt'} className={styles.prompt}>{prompt}</p>
 				{exercise.first !== undefined && (
 					<details className={styles.first} key={prompt}>

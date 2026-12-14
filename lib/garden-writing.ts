@@ -1,4 +1,4 @@
-// Guest exercises live only in the mounted desk. They never join account drafts.
+// Guest exercises live only in memory in this document. They never join account drafts.
 export type Exercise = {
 	text: string
 	first?: string
